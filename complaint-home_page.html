@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Complaint Tracking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: white;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-login:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        .btn-register {
+            background: #f97316;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            padding: 60px 40px;
+            gap: 60px;
+            align-items: center;
+            background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .left-section {
+            flex: 1;
+            position: relative;
+        }
+
+        .process-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 0.95rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge-icon {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .badge-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .badge.report .badge-icon {
+            background: #fef3c7;
+        }
+
+        .badge.report .badge-icon svg {
+            fill: #f59e0b;
+        }
+
+        .badge.track .badge-icon {
+            background: #dbeafe;
+        }
+
+        .badge.track .badge-icon svg {
+            fill: #3b82f6;
+        }
+
+        .badge.resolve .badge-icon {
+            background: #d1fae5;
+        }
+
+        .badge.resolve .badge-icon svg {
+            fill: #10b981;
+        }
+
+        .illustration {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+        }
+
+        .illustration-container {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 40px;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .illustration-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #93c5fd, #60a5fa);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .person-icon {
+            font-size: 150px;
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .right-section {
+            flex: 1;
+        }
+
+        .headline {
+            margin-bottom: 30px;
+        }
+
+        .headline h2 {
+            font-size: 3rem;
+            color: #1e40af;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .headline .highlight {
+            color: #f97316;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #1e40af;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            color: white;
+            font-size: 1.1rem;
+            padding: 16px 35px;
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-secondary {
+            background: #2563eb;
+            color: white;
+            font-size: 1.1rem;
+            padding: 16px 35px;
+        }
+
+        .btn-secondary:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 80px 40px;
+            background: white;
+            gap: 40px;
+        }
+
+        .feature {
+            text-align: center;
+            max-width: 320px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-icon.icon-1 {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .feature-icon.icon-2 {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        .feature-icon.icon-3 {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+
+        .feature-icon svg {
+            width: 45px;
+            height: 45px;
+            fill: white;
+        }
+
+        .feature h3 {
+            color: #1e293b;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .feature p {
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            color: white;
+            padding: 40px 40px 20px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #f97316;
+        }
+
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-section.brand {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .emblem {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .brand-text h3 {
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+
+        .brand-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .tagline-footer {
+            font-style: italic;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: #f97316;
+        }
+
+        .contact-info p {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-stats {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f97316;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 968px) {
+            .main-content {
+                flex-direction: column;
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .headline h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-stats {
+                flex-direction: column;
+            }
+
+            .features {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        .feature-icon.icon-1 {
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-cyan {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(6, 182, 212, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(6, 182, 212, 0.6);
+            }
+        }
+
+        .feature-icon.icon-2 {
+            animation: pulse-cyan 3s ease-in-out infinite 1s;
+        }
+
+        @keyframes pulse-purple {
+            0%, 100% {
+                box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+            }
+            50% {
+                box-shadow: 0 8px 35px rgba(139, 92, 246, 0.6);
+            }
+        }
+
+        .feature-icon.icon-3 {
+            animation: pulse-purple 3s ease-in-out infinite 2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>CITIZEN COMPLAINT TRACKING SYSTEM</h1>
+            <div class="auth-buttons">
+                <button class="btn btn-login" onclick="window.location.href='grievance-portal-login.html'">Login</button>
+                <button class="btn btn-register" onclick="window.location.href='registration.html'">Register</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Section -->
+            <div class="left-section">
+                <div class="process-badges">
+                    <div class="badge report">
+                        <span class="badge-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                            </svg>
+                        </span>
+                        <span>REPORT</span>
+                    </div>
+                    <div class="badge track">
+                        <span class="badge-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                        </span>
+                        <span>TRACK</span>
+                    </div>
+                    <div class="badge resolve">
+                        <span class="badge-icon">
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                            </svg>
+                        </span>
+                        <span>RESOLVE</span>
+                    </div>
+                </div>
+                <div class="illustration-placeholder">
+                    <span class="person-icon">👤</span>
+                    <!-- Placeholder for illustration - you can replace with actual SVG or image -->
+                </div>
+            </div>
+
+            <!-- Right Section -->
+            <div class="right-section">
+                <div class="headline">
+                    <h2>Raise Your Complaint,<br>
+                        Track the Status,<br>
+                        <span class="highlight">Get It Resolved</span>
+                    </h2>
+                </div>
+                <p class="tagline">Your Voice. Our Responsibility. Transparent Governance.</p>
+                <p class="subtitle">Making Local Services Better & Transparent</p>
+                
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='lodge-complaint.html'">Lodge a Complaint</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='track-complaints.html'">Track Your Complaint</button>
+                </div>
+                
+                <!-- How It Works Button -->
+                <div style="text-align: center; margin-top: 25px;">
+                    <button class="btn" onclick="window.location.href='help-guide.html'" style="background: transparent; color: #2563eb; border: 2px solid #2563eb; padding: 12px 35px; font-size: 1rem; font-weight: 600; cursor: pointer; border-radius: 8px; transition: all 0.3s ease;">
+                        How It Works
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature">
+                <div class="feature-icon icon-1">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <h3>Easy to Use</h3>
+                <p>Quickly submit your complaint with our intuitive interface. No technical knowledge required.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon icon-2">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                    </svg>
+                </div>
+                <h3>Real-Time Updates</h3>
+                <p>Check status anytime, anywhere. Get instant notifications on complaint progress.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon icon-3">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/>
+                    </svg>
+                </div>
+                <h3>Transparent & Accountable</h3>
+                <p>See progress and results with detailed tracking. Full transparency in every step.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-top">
+                <div class="footer-section brand">
+                    <div class="brand-header">
+                        <div class="emblem">🏛️</div>
+                        <div class="brand-text">
+                            <h3>Citizen Grievance Redressal Portal</h3>
+                            <p>Government of Bharat</p>
+                        </div>
+                    </div>
+                    <p class="tagline-footer">Empowering Citizens Through Transparent Governance.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="complaint-home_page.html">Home</a></li>
+                        <li><a href="lodge-complaint.html">Lodge Complaint</a></li>
+                        <li><a href="track-complaints.html">Track Complaint</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Help & Support</h3>
+                    <div class="contact-info">
+                        <p>Helpline: 1800-XXX-XXXX</p>
+                        <p>Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfcccacfcfd0cdcbffd8cdd6dac9ded1dcda91d8d0c9">[email&#160;protected]</a></p>
+                        <p>Mon-Fri: 9 AM - 6 PM</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-stats">
+                <div class="stat-item">
+                    <span class="stat-number">12,450</span>
+                    <span class="stat-label">Total Complaints Filed</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">10,987</span>
+                    <span class="stat-label">Complaints Resolved</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3.2 Days</span>
+                    <span class="stat-label">Avg. Resolution Time</span>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Citizen Complaint Tracking System. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Check if user is logged in
+        function isLoggedIn() {
+            // Check sessionStorage for login status
+            return sessionStorage.getItem('isLoggedIn') === 'true';
+        }
+        
+        // Manual login function for testing
+        function manualLogin() {
+            sessionStorage.setItem('isLoggedIn', 'true');
+            alert('Manually set login status to TRUE. Now try clicking Lodge Complaint button.');
+            console.log('Login status set to:', sessionStorage.getItem('isLoggedIn'));
+        }
+        
+        // Show current login status on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded. Login status:', isLoggedIn());
+            console.log('sessionStorage isLoggedIn:', sessionStorage.getItem('isLoggedIn'));
+        });
+
+        // Check login and redirect
+        function checkLoginAndRedirect(targetPage) {
+            console.log('Button clicked! Checking login status...');
+            console.log('isLoggedIn:', isLoggedIn());
+            console.log('sessionStorage isLoggedIn:', sessionStorage.getItem('isLoggedIn'));
+            
+            if (isLoggedIn()) {
+                // User is logged in, redirect to target page
+                console.log('User is logged in, redirecting to:', targetPage);
+                window.location.href = targetPage;
+            } else {
+                // User is not logged in, show message below buttons
+                console.log('User not logged in, showing message');
+                const loginMessage = document.getElementById('loginMessage');
+                loginMessage.style.display = 'block';
+                
+                // Smooth scroll to message
+                loginMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Store the intended destination for redirect after login
+                sessionStorage.setItem('redirectAfterLogin', targetPage);
+                console.log('Stored redirect destination:', targetPage);
